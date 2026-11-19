@@ -70,7 +70,7 @@ endif
 AM_CFLAGS = $(DIX_CFLAGS)
 
 EXTRA_DIST = 	\
-	busfault.h dbus-core.h \
+	busfault.h checked-math.h dbus-core.h \
 	dix-config-apple-verbatim.h \
 	eventconvert.h eventstr.h inpututils.h \
 	probes.h \
