@@ -120,3 +120,17 @@ subdir('bigreq')
 subdir('damage')
 subdir('sync')
 subdir('pyxtest')
+
+# The checked-math unit tests are the only ones that link without a DDX,
+# the DDX-specific unit tests were dropped when the Xorg DDX was.
+checked_math_unit = executable('checked-math',
+    [
+     'checked-math.c',
+     'tests-common.c',
+     'tests.c',
+    ],
+    include_directories: inc,
+    dependencies: [xproto_dep],
+)
+
+test('checked-math', checked_math_unit)
