@@ -125,7 +125,8 @@ subdir('pyxtest')
 # the DDX-specific unit tests were dropped when the Xorg DDX was.
 checked_math_unit = executable('checked-math',
     [
-     'checked-math.c',
+     'checked-math-builtins.c',
+     'checked-math-fallbacks.c',
      'tests-common.c',
      'tests.c',
     ],
