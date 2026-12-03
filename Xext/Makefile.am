@@ -1,5 +1,6 @@
 noinst_LTLIBRARIES = libXext.la libXvidmode.la libhashtable.la
 
+AM_CPPFLAGS = -I$(top_srcdir)/include
 AM_CFLAGS = $(DIX_CFLAGS)
 
 if XORG
