@@ -71,6 +71,12 @@ Bool miSyncFdScreenInit(ScreenPtr pScreen,
 {
     SyncFdScreenPrivatePtr     priv;
 
+    /* Registering a screen private key may reallocate pScreen->devPrivates,
+     * so set up miSync before looking up our screen private.
+     */
+    if (!miSyncSetup(pScreen))
+        return FALSE;
+
     if (!dixPrivateKeyRegistered(&syncFdScreenPrivateKey)) {
         if (!dixRegisterPrivateKey(&syncFdScreenPrivateKey, PRIVATE_SCREEN, sizeof(SyncFdScreenPrivateRec)))
             return FALSE;
@@ -79,9 +85,6 @@ Bool miSyncFdScreenInit(ScreenPtr pScreen,
     priv = sync_fd_screen_priv(pScreen);
 
     if (priv->funcs.version != 0)
-        return FALSE;
-
-    if (!miSyncSetup(pScreen))
         return FALSE;
 
     /* Will require version checks when there are multiple versions
